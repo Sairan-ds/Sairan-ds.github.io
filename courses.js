@@ -1,0 +1,40 @@
+window.HUB_COURSES = [
+  {
+    id: 'system-design-mastery',
+    code: 'SD',
+    category: 'Engineering',
+    title: 'System Design Mastery',
+    subtitle: 'От базовых ограничений до архитектуры уровня Staff и Principal',
+    description:
+      '46 подробных разборов: фундамент распределённых систем, внутреннее устройство БД, все Building Blocks, 14 классических систем (от TinyURL и Twitter до Uber, Google Docs и платежей), AI-Native инференс и аварии продакшена.',
+    modulesCount: 6,
+    lessonsCount: 46,
+    level: 'Core → Staff+',
+    accent: '#1D4ED8',
+    accentSoft: 'rgba(29, 78, 216, 0.10)',
+    storagePrefix: 'sd_mastery',
+    webUrl: '/system-design-mastery/',
+    localUrl: '../system-design-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/system-design-mastery',
+    tags: ['Distributed Systems', 'Databases', 'Building Blocks', 'Case Studies', 'AI Infra', 'SRE']
+  },
+  {
+    id: 'ux-ui-design-mastery',
+    code: 'UX',
+    category: 'Design & Product',
+    title: 'UX/UI Design Mastery',
+    subtitle: 'Системный курс с нуля до Staff Product Designer и Design Engineer (2026)',
+    description:
+      '48 уроков от визуальной базы и психологии интерфейсов до дизайн-систем на W3C-токенах, Figma Variables, OKLCH/APCA, исследований, метрик продукта, AI-native паттернов и прототипирования в коде.',
+    modulesCount: 10,
+    lessonsCount: 48,
+    level: 'Zero → Staff',
+    accent: '#7C3AED',
+    accentSoft: 'rgba(124, 58, 237, 0.10)',
+    storagePrefix: 'ux_mastery',
+    webUrl: '/ux-ui-design-mastery/',
+    localUrl: '../ux-ui-design-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/ux-ui-design-mastery',
+    tags: ['Product Design', 'UX Research', 'Design Systems', 'Figma Variables', 'AI UX', 'Design Engineering']
+  }
+];
