@@ -508,5 +508,14 @@ kbd {
   .courses-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .hero { padding: 24px 20px; }
+  .topbar-inner { padding: 0 14px; }
   .topbar-actions .btn { padding: 6px 8px; font-size: 12px; }
+}
+
+@media (max-width: 580px) {
+  .brand-sub { display: none; }
+  .brand-mark { width: 30px; height: 30px; font-size: 12px; }
+  .brand-title { font-size: 14px; }
+  .topbar-actions { gap: 5px; }
+  #exportNotesBtn { display: none; }
 }
