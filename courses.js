@@ -36,5 +36,24 @@ window.HUB_COURSES = [
     localUrl: '../ux-ui-design-mastery/index.html',
     repoUrl: 'https://github.com/Sairan-ds/ux-ui-design-mastery',
     tags: ['Product Design', 'UX Research', 'Design Systems', 'Figma Variables', 'AI UX', 'Design Engineering']
+  },
+  {
+    id: 'it-history-mastery',
+    code: 'IT',
+    category: 'Engineering & History',
+    title: 'История современного IT',
+    subtitle: 'От реле и транзистора до AI-кластеров (1936–2026)',
+    description:
+      '44 причинно-следственных разбора: почему появились CPU-кэши, UNIX, TCP/IP, SQL и PostgreSQL, Nginx, Memcached/Redis, Kafka, MongoDB, Docker/Kubernetes, Git, GPU/CUDA и эпоха LLM.',
+    modulesCount: 8,
+    lessonsCount: 44,
+    level: '1936 → 2026',
+    accent: '#B45309',
+    accentSoft: 'rgba(180, 83, 9, 0.11)',
+    storagePrefix: 'it_history',
+    webUrl: '/it-history-mastery/',
+    localUrl: '../it-history-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/it-history-mastery',
+    tags: ['CPU & OS', 'Networking', 'SQL & PostgreSQL', 'Caching & Highload', 'NoSQL & Cloud', 'AI Era']
   }
 ];
