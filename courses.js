@@ -55,5 +55,24 @@ window.HUB_COURSES = [
     localUrl: '../it-history-mastery/index.html',
     repoUrl: 'https://github.com/Sairan-ds/it-history-mastery',
     tags: ['CPU & OS', 'Networking', 'SQL & PostgreSQL', 'Caching & Highload', 'NoSQL & Cloud', 'AI Era']
+  },
+  {
+    id: 'algorithms-mastery',
+    code: 'AL',
+    category: 'Engineering & CS',
+    title: 'Алгоритмы и структуры данных',
+    subtitle: 'От полного нуля до алгосекции Google (L5+) · все примеры на Go',
+    description:
+      '42 разбора от RAM-модели, Big-O и слайсов Go до бинпоиска по ответу, деревьев, куч, графов, динамического программирования, строковых алгоритмов, дизайна структур данных и протокола 45-минутной алгосекции Google.',
+    modulesCount: 8,
+    lessonsCount: 42,
+    level: 'Zero → Google L5+',
+    accent: '#0F766E',
+    accentSoft: 'rgba(15, 118, 110, 0.11)',
+    storagePrefix: 'alg_mastery',
+    webUrl: '/algorithms-mastery/',
+    localUrl: '../algorithms-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/algorithms-mastery',
+    tags: ['Go', 'Big-O & Patterns', 'Trees & Heaps', 'Graphs', 'Dynamic Programming', 'Google Interview']
   }
 ];
