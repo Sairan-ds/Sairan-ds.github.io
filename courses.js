@@ -74,5 +74,24 @@ window.HUB_COURSES = [
     localUrl: '../algorithms-mastery/index.html',
     repoUrl: 'https://github.com/Sairan-ds/algorithms-mastery',
     tags: ['Go', 'Big-O & Patterns', 'Trees & Heaps', 'Graphs', 'Dynamic Programming', 'Google Interview']
+  },
+  {
+    id: 'english-grammar-mastery',
+    code: 'EN',
+    category: 'Languages',
+    title: 'English Grammar Mastery',
+    subtitle: 'Системный самоучитель от A1 до C1 · живой и рабочий английский',
+    description:
+      '44 живых разбора с мини-играми и без сухой зубрёжки: порядок слов SVO и байка про викингов, артикли без угадывания, 12 времён через сквозные сюжеты, модальные, условные, фразовые глаголы, синтаксис C1 и 20 главных ловушек русского языка.',
+    modulesCount: 8,
+    lessonsCount: 44,
+    level: 'A1 → C1',
+    accent: '#BE123C',
+    accentSoft: 'rgba(190, 18, 60, 0.11)',
+    storagePrefix: 'eng_mastery',
+    webUrl: '/english-grammar-mastery/',
+    localUrl: '../english-grammar-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/english-grammar-mastery',
+    tags: ['A1 → C1', 'Word Order & Articles', '12 Tenses', 'Phrasal Verbs', 'C1 Syntax', 'Russian Traps']
   }
 ];
