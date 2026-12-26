@@ -7,34 +7,51 @@ window.PMSE_ROADMAP = {
   courseExtensions: [
     {
       courseId: 'ux-ui-design-mastery',
-      title: 'UX/UI Design Mastery (+3 урока вместо отдельного курса по продакт-менеджменту)',
+      done: true,
+      title: 'UX/UI Design Mastery (+3 урока — добавлены в Модуль 11 ✓)',
       why:
-        'Курс уже закрывает ~80% продуктовой базы: Product Discovery, JTBD, интервью («Спроси маму»), CJM, B2B-интерфейсы, AI UX, метрики HEART/воронки/Retention и основы A/B-тестов (уроки 05–09, 34–38, 41–42). Создавать отдельный 40-урочный курс по PM избыточно — достаточно дописать 3 плотных продуктово-экономических разбора.',
+        'Курс уже закрывал Product Discovery, JTBD, интервью («Спроси маму»), CJM, B2B-интерфейсы, AI UX и метрики HEART/воронки (ур. 05–09, 34–38, 41–42). Добавили Модуль 11 из 3 плотных уроков — отдельный курс по PM теперь не нужен.',
+      lessonIds: [
+        '49-unit-economics-and-product-pnl',
+        '50-prioritization-and-scope-cutting',
+        '51-ab-testing-statistical-traps'
+      ],
       addLessons: [
-        '49. Юнит-экономика и P&L продукта: LTV, CAC, маржинальность, payback и как инженерная фича влияет на деньги бизнеса',
-        '50. Приоритизация и резка скоупа: RICE/Cost of Delay, поиск MVP в 3× дешевле ТЗ и умение говорить «нет» лишней сложности',
-        '51. Статистические ловушки экспериментов: peeking problem, SRM, MDE, CUPED и почему большинство A/B-тестов врут'
+        '49. Юнит-экономика и P&L продукта: LTV, CAC, маржинальность и цена фичи',
+        '50. Приоритизация и резка скоупа: RICE vs Cost of Delay и MVP в 3× дешевле ТЗ',
+        '51. Статистические ловушки экспериментов: peeking, SRM, MDE, CUPED и почему A/B-тесты врут'
       ]
     },
     {
       courseId: 'system-design-mastery',
-      title: 'System Design Mastery (+3 урока для Staff+ и эволюции API)',
+      done: true,
+      title: 'System Design Mastery (+3 урока — добавлены в Модуль 06 ✓)',
       why:
-        'В курсе уже есть макроархитектура, AI-Native инфраструктура (ур. 39–42), аварии, resilience, DR и RFC/Staff Review (ур. 43–46). Добавление трёх практических уроков закрывает стык между системным дизайном и повседневной Staff-работой без отдельного курса «Soft Skills».',
+        'В курсе уже были макроархитектура, AI-Native инфраструктура (ур. 39–42), аварии, resilience, DR и RFC/Staff Review (ур. 43–46). Три новых урока закрывают контракты API, техдолг и Staff-переговоры без отдельного курса «Soft Skills».',
+      lessonIds: [
+        '47-api-contracts-and-idempotency',
+        '48-tech-debt-and-legacy-migration',
+        '49-architectural-negotiations-and-adr'
+      ],
       addLessons: [
-        '47. Контракты API на масштабе: REST vs gRPC/Protobuf vs GraphQL, версионирование, идемпотентность и Webhooks',
-        '48. Управление техдолгом и миграция legacy: Strangler Fig, защита техдолга на языке бизнеса и оценка рисков',
-        '49. Архитектурные переговоры: влияние без власти, работа со стейкхолдерами, ADR и разбор тупиковых споров'
+        '47. Контракты API на масштабе: REST vs gRPC/Protobuf vs GraphQL, идемпотентность и Webhooks',
+        '48. Управление техдолгом и миграция legacy: Strangler Fig, риски и язык бизнеса',
+        '49. Архитектурные переговоры: влияние без власти, работа со стейкхолдерами и ADR'
       ]
     },
     {
       courseId: 'english-grammar-mastery',
-      title: 'English Grammar Mastery (+2 урока вместо отдельного курса Tech English)',
+      done: true,
+      title: 'English Grammar Mastery (+2 урока — добавлены в Модуль 08 ✓)',
       why:
-        'Курс уже включает регистры «от кофейни до RFC» (ур. 40), дипломатию код-ревью / hedging (ур. 38) и топ-25 ловушек русскоязычных (ур. 41). Достаточно 2 прикладных уроков для международной работы и собеседований.',
+        'Курс уже включал регистры «от кофейни до RFC» (ур. 40), hedging на код-ревью (ур. 38) и топ-25 ловушек (ур. 41). Два новых урока закрывают техсобеседования и рабочую переписку инженера без отдельного курса Tech English.',
+      lessonIds: [
+        '45-tech-interviews-and-system-design-english',
+        '46-engineering-writing-pr-rfc-incidents'
+      ],
       addLessons: [
-        '45. Английский на техсобеседованиях и System Design: как рассуждать вслух, уточнять требования и защищать компромиссы',
-        '46. Рабочая переписка инженера: PR-ревью, RFC, постмортемы, созвоны и чёткие апдейты в Slack/Jira без воды'
+        '45. Английский на техсобеседованиях и System Design: рассуждаем вслух без ступора',
+        '46. Рабочая переписка инженера: PR-ревью, RFC, постмортемы и чёткие апдейты в Slack'
       ]
     }
   ],
@@ -173,10 +190,10 @@ window.PMSE_ROADMAP = {
         {
           id: 'working-english',
           title: 'Рабочий английский C1: документация, RFC, код-ревью и интервью',
-          status: 'extend',
+          status: 'ready',
           priority: 'must',
           summary:
-            'Вся передовая документация, статьи по ИИ и международный рынок — на английском. Грамматическая база уже закрыта, осталось добавить 2 прикладных урока по техсобеседованиям и переписке.',
+            'Вся передовая документация, статьи по ИИ и международный рынок — на английском. В курсе закрыты и грамматика A1–C1, и прикладная практика техсобеседований, PR-ревью, RFC и постмортемов.',
           aiSplit: {
             delegateToAi: 'Быстрая полировка черновика письма, проверка тона и формулировок в длинных RFC.',
             ownYourself: 'Свободное чтение первоисточников без перевода, живое участие в созвонах и прохождение интервью.'
@@ -184,17 +201,18 @@ window.PMSE_ROADMAP = {
           courseLinks: [
             {
               courseId: 'english-grammar-mastery',
-              label: 'English Grammar Mastery (база + рабочие регистры)',
+              label: 'English Grammar Mastery (база + техсобеседования и рабочее письмо)',
               lessonIds: [
                 '10-tense-aspect-matrix',
                 '38-ellipsis-substitution-and-hedging',
                 '40-register-spoken-vs-written',
                 '41-russian-interference-top-traps',
-                '44-self-editing-and-mastery-system'
+                '44-self-editing-and-mastery-system',
+                '45-tech-interviews-and-system-design-english',
+                '46-engineering-writing-pr-rfc-incidents'
               ]
             }
-          ],
-          extensionNote: 'Дописать в English Grammar Mastery 2 урока: ур. 45 (собеседования и System Design на английском) и ур. 46 (PR, RFC, постмортемы и Slack).'
+          ]
         }
       ]
     },
@@ -242,7 +260,7 @@ window.PMSE_ROADMAP = {
         {
           id: 'api-contracts-idempotency',
           title: 'Контракты API (REST / gRPC / Protobuf), эволюция схем и идемпотентность',
-          status: 'extend',
+          status: 'ready',
           priority: 'must',
           summary:
             'Строгие контракты — главный «предохранитель», когда бэк и фронт генерируются с помощью ИИ. Обратная совместимость, идемпотентные ключи, пагинация, коды ошибок, webhooks и rate limiting.',
@@ -253,11 +271,10 @@ window.PMSE_ROADMAP = {
           courseLinks: [
             {
               courseId: 'system-design-mastery',
-              label: 'База: Rate Limiter, платежи и контракты',
-              lessonIds: ['19-rate-limiter', '38-design-payment-system']
+              label: 'System Design · Контракты API, идемпотентность и Rate Limiter',
+              lessonIds: ['19-rate-limiter', '38-design-payment-system', '47-api-contracts-and-idempotency']
             }
-          ],
-          extensionNote: 'Добавить урок 47 в System Design Mastery (API-контракты, REST vs gRPC/Protobuf, идемпотентность и webhooks) + закрепить на Go в курсе Go Production.'
+          ]
         }
       ]
     },
@@ -678,10 +695,10 @@ window.PMSE_ROADMAP = {
         {
           id: 'unit-economics-and-scoping',
           title: 'Юнит-экономика (LTV/CAC/P&L), резка скоупа и статистика A/B без ошибок',
-          status: 'extend',
+          status: 'ready',
           priority: 'growth',
           summary:
-            'Связь инженерных решений с деньгами компании (стоимость инфраструктуры vs маржа), умение урезать 3-месячную хотелку до 2-недельного эффекта и не обманываться на ложноположительных A/B-тестах.',
+            'Связь инженерных решений с деньгами компании (стоимость инфраструктуры/AI vs маржа), умение урезать 3-месячную хотелку до 2-недельного эффекта и не обманываться на ложноположительных A/B-тестах.',
           aiSplit: {
             delegateToAi: 'Моделирование таблиц юнит-экономики и расчёт MDE / размера выборки.',
             ownYourself: 'Переговоры о скоупе с бизнесом и выбор решений с максимальным возвратом на вложенное время.'
@@ -689,36 +706,44 @@ window.PMSE_ROADMAP = {
           courseLinks: [
             {
               courseId: 'ux-ui-design-mastery',
-              label: 'Текущая база: метрики и A/B (ур. 41–42)',
-              lessonIds: ['41-product-metrics-heart-funnels', '42-ab-testing-experimentation']
+              label: 'UX/UI Design Mastery · Метрики и Модуль 11 (ур. 41–42, 49–51)',
+              lessonIds: [
+                '41-product-metrics-heart-funnels',
+                '42-ab-testing-experimentation',
+                '49-unit-economics-and-product-pnl',
+                '50-prioritization-and-scope-cutting',
+                '51-ab-testing-statistical-traps'
+              ]
             }
-          ],
-          extensionNote: 'Дописать 3 урока (49–51) в UX/UI Design Mastery: юнит-экономика/P&L, приоритизация и резка скоупа, ловушки A/B-статистики (peeking, SRM, CUPED).'
+          ]
         },
         {
           id: 'staff-rfc-and-influence',
           title: 'RFC / Design Docs, архитектурные ревью, защита техдолга и влияние без власти',
-          status: 'extend',
+          status: 'ready',
           priority: 'moat',
           summary:
-            'Письменная инженерная культура: короткие сильные RFC с альтернативами и exit triggers, фасилитация сложных технических решений, защита инвестиций в качество перед бизнесом.',
+            'Письменная инженерная культура: короткие сильные RFC и ADR с альтернативами и exit triggers, Strangler Fig для legacy, фасилитация споров и защита инвестиций в качество на языке бизнеса.',
           aiSplit: {
-            delegateToAi: 'Структурирование черновика RFC, поиск контраргументов и проверка слепых зон.',
+            delegateToAi: 'Структурирование черновика RFC/ADR, поиск контраргументов и проверка слепых зон.',
             ownYourself: 'Выравнивание стейкхолдеров, принятие ответственности за компромиссы и доведение до результата.'
           },
           courseLinks: [
             {
               courseId: 'system-design-mastery',
-              label: 'System Design · RFC и Staff Review (ур. 46)',
-              lessonIds: ['46-rfc-and-staff-review']
+              label: 'System Design · RFC, техдолг и архитектурные переговоры (ур. 46, 48–49)',
+              lessonIds: [
+                '46-rfc-and-staff-review',
+                '48-tech-debt-and-legacy-migration',
+                '49-architectural-negotiations-and-adr'
+              ]
             },
             {
               courseId: 'ux-ui-design-mastery',
               label: 'UX/UI · Стейкхолдеры и Staff Leadership (ур. 44, 47)',
               lessonIds: ['44-design-critique-stakeholders', '47-staff-design-leadership']
             }
-          ],
-          extensionNote: 'Дописать в System Design Mastery 2 урока: ур. 48 (техдолг и Strangler Fig на языке бизнеса) и ур. 49 (архитектурные переговоры и влияние без власти).'
+          ]
         }
       ]
     }
@@ -726,6 +751,14 @@ window.PMSE_ROADMAP = {
 };
 
 window.PMSE_LESSON_TITLES = {
+  "ux-ui-design-mastery:49-unit-economics-and-product-pnl": "49. Юнит-экономика и P&L продукта: LTV, CAC, маржинальность и цена фичи",
+  "ux-ui-design-mastery:50-prioritization-and-scope-cutting": "50. Приоритизация и резка скоупа: RICE vs Cost of Delay и MVP в 3× дешевле ТЗ",
+  "ux-ui-design-mastery:51-ab-testing-statistical-traps": "51. Статистические ловушки экспериментов: peeking, SRM, MDE, CUPED и почему A/B-тесты врут",
+  "system-design-mastery:47-api-contracts-and-idempotency": "47. Контракты API на масштабе: REST vs gRPC/Protobuf vs GraphQL, идемпотентность и Webhooks",
+  "system-design-mastery:48-tech-debt-and-legacy-migration": "48. Управление техдолгом и миграция legacy: Strangler Fig, риски и язык бизнеса",
+  "system-design-mastery:49-architectural-negotiations-and-adr": "49. Архитектурные переговоры: влияние без власти, работа со стейкхолдерами и ADR",
+  "english-grammar-mastery:45-tech-interviews-and-system-design-english": "45. Английский на техсобеседованиях и System Design: рассуждаем вслух без ступора",
+  "english-grammar-mastery:46-engineering-writing-pr-rfc-incidents": "46. Рабочая переписка инженера: PR-ревью, RFC, постмортемы и чёткие апдейты в Slack",
   "algorithms-mastery:01-ram-model-and-big-o": "01. Модель памяти, Big-O и бюджет операций",
   "algorithms-mastery:02-arrays-and-amortized-analysis": "02. Динамические массивы и амортизированный анализ",
   "algorithms-mastery:06-hash-tables-and-collision-defense": "06. Хеш-таблицы изнутри: коллизии, открытая адресация и SwissTable",

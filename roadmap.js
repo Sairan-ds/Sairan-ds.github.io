@@ -182,11 +182,12 @@
 
   function renderFilters() {
     const allNodes = getAllNodes();
+    const extendCount = allNodes.filter((n) => n.status === 'extend').length;
     const statusOpts = [
       { id: 'all', label: `Все (${allNodes.length})` },
       { id: 'ready', label: `Готово (${allNodes.filter((n) => n.status === 'ready').length})` },
       { id: 'partial', label: `Частично (${allNodes.filter((n) => n.status === 'partial').length})` },
-      { id: 'extend', label: `Дополнить (${allNodes.filter((n) => n.status === 'extend').length})` },
+      ...(extendCount > 0 ? [{ id: 'extend', label: `Дополнить (${extendCount})` }] : []),
       { id: 'soon', label: `Soon (${allNodes.filter((n) => n.status === 'soon').length})` }
     ];
 
@@ -435,6 +436,13 @@
       .map((ext) => {
         const c = coursesById[ext.courseId];
         const href = c ? getCourseBaseHref(c) : '#';
+        const doneSet = getCompletedSet(ext.courseId);
+        const chipsHTML = (ext.lessonIds || [])
+          .map((lid) => {
+            const isDone = doneSet.has(lid);
+            return `<a href="${escapeHTML(href)}#lesson/${escapeHTML(lid)}" class="rm-lesson-chip ${isDone ? 'done' : ''}">${isDone ? '✓ ' : ''}${escapeHTML(formatLessonLabel(ext.courseId, lid))}</a>`;
+          })
+          .join('');
         const items = ext.addLessons.map((l) => `<li>${escapeHTML(l)}</li>`).join('');
         return `
           <article class="rm-ext-card">
@@ -442,12 +450,12 @@
               ${c ? `<span class="course-code" style="background: ${c.accentSoft}; color: ${c.accent};">${escapeHTML(c.code)}</span>` : ''}
               <div>
                 <h3 class="rm-ext-title">${escapeHTML(ext.title)}</h3>
-                <a href="${escapeHTML(href)}" class="rm-ext-link">Открыть текущий курс →</a>
+                <a href="${escapeHTML(href)}" class="rm-ext-link">Открыть обновлённый курс →</a>
               </div>
             </div>
             <p class="rm-ext-why">${escapeHTML(ext.why)}</p>
-            <div class="rm-ext-list-title">Какие уроки дописать:</div>
-            <ul class="rm-ext-list">${items}</ul>
+            <div class="rm-ext-list-title">${ext.done ? 'Добавленные уроки:' : 'Какие уроки дописать:'}</div>
+            ${chipsHTML ? `<div class="rm-lesson-chips">${chipsHTML}</div>` : `<ul class="rm-ext-list">${items}</ul>`}
           </article>
         `;
       })
