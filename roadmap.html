@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product-Minded Systems Engineer Roadmap — Mastery Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left-group">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">MH</span>
+          <span class="brand-text">
+            <span class="brand-title">Mastery Hub</span>
+            <span class="brand-sub">sairan-ds.github.io</span>
+          </span>
+        </a>
+        <nav class="hub-nav" aria-label="Разделы портала">
+          <a href="index.html" class="hub-nav-link">Курсы</a>
+          <a href="roadmap.html" class="hub-nav-link active" aria-current="page">Roadmap PMSE</a>
+        </nav>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-sm btn-secondary" id="backToCatalogBtn">← К каталогу</a>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему (T)">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Карьерный трек · 2026–2031 · Go Backend → End-to-End Owner</div>
+      <h1 class="hero-title" id="rmTitle">Product-Minded Systems Engineer Roadmap</h1>
+      <p class="hero-lead" id="rmLead"></p>
+
+      <div class="hero-quick-links">
+        <a href="#stagesRoot" class="btn btn-sm btn-primary">К 8 этапам роадмапа</a>
+        <a href="#extensionsSection" class="btn btn-sm btn-secondary">Что дописать в текущие курсы (+8 ур.)</a>
+        <a href="#plannedCoursesSection" class="btn btn-sm btn-secondary">Очередь новых курсов (6 Soon)</a>
+      </div>
+
+      <div class="stats-grid" id="rmStatsGrid"></div>
+    </section>
+
+    <section class="roadmap-controls">
+      <div class="roadmap-filter-row">
+        <div class="filter-group" id="statusFilters" aria-label="Фильтр по статусу"></div>
+        <div class="filter-group" id="priorityFilters" aria-label="Фильтр по приоритету"></div>
+      </div>
+      <div class="roadmap-search-row">
+        <div class="search-box" style="width: 340px;">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="rmSearchInput" placeholder="Поиск по навыкам, БД, Playwright, Evals, K8s..." autocomplete="off" />
+          <kbd>/</kbd>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="toggleAllNodesBtn">Развернуть все узлы</button>
+      </div>
+    </section>
+
+    <section id="stagesRoot" class="rm-stages"></section>
+
+    <section id="extensionsSection" class="rm-meta-section">
+      <div class="eyebrow">Аудит текущих 6 курсов · Без плодящихся дублей</div>
+      <h2 class="rm-section-title">Что дописать в существующие курсы вместо создания новых</h2>
+      <p class="rm-section-lead">
+        Анализ 270 готовых уроков показал: 80% продуктовой базы уже лежит в <code>ux-ui-design-mastery</code>,
+        AI-инференс и RFC — в <code>system-design-mastery</code>, рабочие регистры — в <code>english-grammar-mastery</code>.
+        Всего 8 точечных уроков закрывают сразу три больших направления без раздувания каталога.
+      </p>
+      <div class="rm-cards-grid" id="extensionsGrid"></div>
+    </section>
+
+    <section id="plannedCoursesSection" class="rm-meta-section">
+      <div class="eyebrow">План развития Mastery Hub · Soon</div>
+      <h2 class="rm-section-title">6 новых курсов, чтобы закрыть карту на 100%</h2>
+      <p class="rm-section-lead">
+        Эти направления слишком глубоки, чтобы втискивать их в существующие курсы. Они расставлены по приоритету под цель
+        «бэкендер на Go с ИИ закрывает фронт, QA и историю под ключ».
+      </p>
+      <div class="rm-planned-grid" id="plannedCoursesGrid"></div>
+    </section>
+
+    <footer class="hub-footer">
+      <span>Прогресс по готовым курсам подтягивается автоматически из <code>localStorage</code>. Ручные отметки по вехам сохраняются в <code>pmse_roadmap_manual</code> и попадают в общий «Бэкап JSON» на главной странице.</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="courses.js"></script>
+  <script src="roadmap-data.js"></script>
+  <script src="roadmap.js"></script>
+</body>
+</html>

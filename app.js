@@ -271,7 +271,7 @@
       data: {}
     };
 
-    const prefixes = ['hub_theme', ...courses.map((c) => `${c.storagePrefix}_`)];
+    const prefixes = ['hub_theme', 'pmse_roadmap_manual', ...courses.map((c) => `${c.storagePrefix}_`)];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
       if (prefixes.some((p) => key === p || key.startsWith(p))) {

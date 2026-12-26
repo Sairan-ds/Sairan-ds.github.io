@@ -9,13 +9,19 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="./" class="brand">
-        <span class="brand-mark" aria-hidden="true">MH</span>
-        <span class="brand-text">
-          <span class="brand-title">Mastery Hub</span>
-          <span class="brand-sub">sairan-ds.github.io</span>
-        </span>
-      </a>
+      <div class="topbar-left-group">
+        <a href="./" class="brand">
+          <span class="brand-mark" aria-hidden="true">MH</span>
+          <span class="brand-text">
+            <span class="brand-title">Mastery Hub</span>
+            <span class="brand-sub">sairan-ds.github.io</span>
+          </span>
+        </a>
+        <nav class="hub-nav" aria-label="Разделы портала">
+          <a href="index.html" class="hub-nav-link active" aria-current="page">Курсы</a>
+          <a href="roadmap.html" class="hub-nav-link">Roadmap PMSE</a>
+        </nav>
+      </div>
 
       <div class="topbar-actions">
         <button type="button" class="btn btn-sm btn-secondary" id="exportNotesBtn" title="Выгрузить личные заметки по всем курсам в один Markdown">
@@ -56,6 +62,10 @@
         Каждый курс живёт в своём репозитории и открывается на общем домене <code>sairan-ds.github.io</code>,
         поэтому прогресс, заметки и резервные копии собираются здесь автоматически.
       </p>
+
+      <div class="hero-quick-links">
+        <a href="roadmap.html" class="btn btn-sm btn-primary">Открыть Product-Minded Systems Engineer Roadmap (2026–2031) →</a>
+      </div>
 
       <div class="stats-grid" id="statsGrid"></div>
     </section>
