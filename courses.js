@@ -112,5 +112,24 @@ window.HUB_COURSES = [
     localUrl: '../databases-mastery/index.html',
     repoUrl: 'https://github.com/Sairan-ds/databases-mastery',
     tags: ['PostgreSQL & MySQL', 'NewSQL', 'Redis & ScyllaDB', 'ClickHouse & DuckDB', 'Search & TSDB', 'Vector & CDC']
+  },
+  {
+    id: 'verification-testing-mastery',
+    code: 'QA',
+    category: 'Engineering',
+    title: 'Verification & Quality Engineering',
+    subtitle: 'Как заменить ручной QA с помощью ИИ и не уронить прод · Go + Web + E2E (2026)',
+    description:
+      '38 практических разборов для инженера «под ключ»: тест-дизайн, Go testing/synctest и -race, Testcontainers с реальным PostgreSQL, Kafka/Outbox, контракты OpenAPI/Protobuf/Pact, Vitest + MSW + Playwright E2E без флейков, верификация ИИ-кода, PBT/Fuzzing, мутации, LLM Evals, k6/Chaos и 5-минутный CI.',
+    modulesCount: 7,
+    lessonsCount: 38,
+    level: 'Core → Staff+',
+    accent: '#059669',
+    accentSoft: 'rgba(5, 150, 105, 0.11)',
+    storagePrefix: 'qa_mastery',
+    webUrl: '/verification-testing-mastery/',
+    localUrl: '../verification-testing-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/verification-testing-mastery',
+    tags: ['Go & Testcontainers', 'Playwright & MSW', 'AI Code Audit', 'PBT & Mutations', 'LLM Evals', 'k6 & CI/CD']
   }
 ];

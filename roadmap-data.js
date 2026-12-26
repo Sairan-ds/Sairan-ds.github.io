@@ -58,17 +58,6 @@ window.PMSE_ROADMAP = {
 
   plannedCourses: [
     {
-      id: 'verification-testing-mastery',
-      code: 'QA',
-      priority: 'P1 · Ближайший',
-      title: 'Verification, Testing & Quality Engineering',
-      subtitle: 'Как заменить ручной QA с помощью ИИ и не уронить прод',
-      lessonsEstimate: '~36 уроков',
-      accent: '#059669',
-      why:
-        'Прямо отвечает на вашу цель «закрывать историю под ключ без отдельного QA»: тест-дизайн, интеграционные тесты с реальными БД/Kafka (Testcontainers), контрактные тесты, Playwright E2E без флейков, нагрузка, хаос и независимая верификация ИИ-сгенерированного кода.'
-    },
-    {
       id: 'frontend-for-backend-mastery',
       code: 'FE',
       priority: 'P1 · Ближайший',
@@ -460,61 +449,125 @@ window.PMSE_ROADMAP = {
       id: 'stage-4',
       code: '04',
       title: 'Verification Engineering («новый QA» — заменяем ручное тестирование)',
-      horizon: '0–12 мес · критично для работы под ключ',
+      horizon: '0–12 мес · полностью закрыто курсом ✓',
       summary:
-        'Главная ловушка разработки с ИИ — агент пишет тесты, которые подгоняются под его собственный баг. Чтобы закрывать роль QA надёжно, нужно проектировать независимый контур верификации.',
+        'Главная ловушка разработки с ИИ — агент пишет тесты, которые подгоняются под его собственный баг. Весь контур независимой верификации (Go, Postgres, Kafka, контракты, Playwright, мутации, фаззинг, AI Evals, CI) уже собран в курсе Verification & Quality Engineering.',
       nodes: [
         {
           id: 'test-design-and-strategy',
           title: 'Тест-дизайн и риск-ориентированная стратегия: что проверять, а что нет',
-          status: 'soon',
+          status: 'ready',
           priority: 'must',
           summary:
-            'Классы эквивалентности, граничные значения, таблицы переходов состояний, матрица бизнес-рисков: как за 10 минут выписать 12 сценариев, которые ловят 90% дорогих багов.',
+            'Четыре столпа ценности теста, классы эквивалентности, граничные значения, таблицы переходов состояний, Трофей vs Пирамида, борьба с mock hell и тестируемая архитектура.',
           aiSplit: {
             delegateToAi: 'Генерация тест-матриц, табличных кейсов и мок-данных по заданным правилам.',
             ownYourself: 'Определение критических бизнес-инвариантов (деньги, права, статусы) и выбор глубины проверок.'
           },
-          plannedCourseId: 'verification-testing-mastery'
+          courseLinks: [
+            {
+              courseId: 'verification-testing-mastery',
+              label: 'Verification & Quality · М01 (Фундамент и тест-дизайн, ур. 01–06)',
+              lessonIds: [
+                '01-verification-mindset-ai-era',
+                '02-risk-based-test-strategy',
+                '03-equivalence-boundaries-state-tables',
+                '04-testing-trophy-vs-pyramid',
+                '05-test-doubles-and-mock-hell',
+                '06-testable-architecture-seams'
+              ]
+            }
+          ]
         },
         {
           id: 'backend-integration-contract-tests',
           title: 'Интеграционные и контрактные тесты: реальные БД, Kafka, Testcontainers',
-          status: 'soon',
+          status: 'ready',
           priority: 'must',
           summary:
-            'Почему 100% unit-тестов на моках не ловят баги SQL, сериализации и гонок; функциональные тесты Go с реальным Postgres/Redis/Kafka, проверка конкурентности (`-race`) и контрактное тестирование API.',
+            'Функциональные тесты Go с реальным Postgres (Testcontainers), testing/synctest, -race/goleak, барьерные тесты гонок и идемпотентности, Kafka/Outbox с транспортного слоя, oasdiff/buf breaking, Pact и N-1 совместимость.',
           aiSplit: {
             delegateToAi: 'Написание фикстур, тест-хелперов, сценариев и ассертов по готовому контракту.',
-            ownYourself: 'Проектирование герметчного тестового стенда, проверка реальных транзакций и несовместимости контрактов.'
+            ownYourself: 'Проектирование герметичного тестового стенда, проверка реальных транзакций и несовместимости контрактов.'
           },
-          plannedCourseId: 'verification-testing-mastery'
+          courseLinks: [
+            {
+              courseId: 'verification-testing-mastery',
+              label: 'Verification & Quality · М02–М03 (Go, БД, Kafka и контракты, ур. 07–16)',
+              lessonIds: [
+                '07-go-table-driven-and-subtests',
+                '08-concurrency-and-race-testing',
+                '09-real-database-testing-testcontainers',
+                '10-testing-isolation-and-idempotency',
+                '11-kafka-queues-and-async-testing',
+                '12-http-grpc-middleware-testing',
+                '13-schema-contracts-openapi-protobuf',
+                '14-consumer-driven-contracts-pact',
+                '15-testing-external-dependencies-wiremock',
+                '16-backward-compatibility-and-migrations'
+              ]
+            }
+          ]
         },
         {
           id: 'e2e-playwright-and-visual',
-          title: 'Сквозные E2E-тесты (Playwright): критические пути без флейков',
-          status: 'soon',
+          title: 'Сквозные E2E-тесты (Playwright), Vitest + MSW и 5-минутный CI без флейков',
+          status: 'ready',
           priority: 'must',
           summary:
-            'Автоматизация пользовательских историй в браузере (логин, чекаут, формы, фильтры), стабильные локаторы, изоляция данных, борьба с flaky-тестами, трассировка падений и прогон в CI.',
+            'Поведенческие тесты Vitest + Testing Library, MSW для всех 5 состояний UI, Playwright с устойчивыми локаторами, лечение flaky-тестов, визуальная регрессия/axe-core, 3-минутный E2E-контур и Definition of Done без QA.',
           aiSplit: {
-            delegateToAi: 'Генерация Page Objects и Playwright-спеков по пользовательским сценариям.',
+            delegateToAi: 'Генерация Page Objects, MSW-хендлеров и Playwright-спеков по пользовательским сценариям.',
             ownYourself: 'Выбор минимального набора E2E-путей, детерминированность тестовых данных и гигиена CI.'
           },
-          plannedCourseId: 'verification-testing-mastery'
+          courseLinks: [
+            {
+              courseId: 'verification-testing-mastery',
+              label: 'Verification & Quality · М04 и М07 (Фронт, Playwright и CI, ур. 17–22, 34–38)',
+              lessonIds: [
+                '17-frontend-testing-layers-vitest',
+                '18-network-mocking-msw-and-states',
+                '19-playwright-architecture-and-locators',
+                '20-fighting-flaky-e2e-tests',
+                '21-visual-regression-and-a11y-testing',
+                '22-minimal-e2e-smoke-suite',
+                '34-fast-ci-pipeline-architecture',
+                '36-quality-metrics-without-gaming',
+                '37-definition-of-done-solo-owner',
+                '38-capstone-verification-blueprint'
+              ]
+            }
+          ]
         },
         {
           id: 'verifying-ai-code',
-          title: 'Верификация ИИ-кода: property-based, мутационные тесты и независимый аудит',
-          status: 'soon',
+          title: 'Верификация ИИ-кода: Spec-First, PBT/Fuzzing, мутации, AI Evals и AppSec CI',
+          status: 'ready',
           priority: 'moat',
           summary:
-            'Паттерн «автор отдельно, верификатор отдельно»: как ловить галлюцинации edge cases, тестировать свойства (fuzzing / property-based) и проверять, что тесты реально падают при поломке кода.',
+            'Почему тесты от ИИ врут, паттерн «Спека → Красный тест → Код → Независимый аудитор», Go rapid и fuzzing, мутационное тестирование (gremlins/Stryker), золотые датасеты/LLM Evals и автопроверка IDOR в CI.',
           aiSplit: {
             delegateToAi: 'Запуск второго агента-аудитора на поиск дыр, фаззинг входов и генерация негативных кейсов.',
             ownYourself: 'Финальный инженерный вердикт, проверка соответствия исходным требованиям, а не коду.'
           },
-          plannedCourseId: 'verification-testing-mastery'
+          courseLinks: [
+            {
+              courseId: 'verification-testing-mastery',
+              label: 'Verification & Quality · М05–М06 (ИИ-верификация, нагрузка и прод, ур. 23–33)',
+              lessonIds: [
+                '23-why-ai-tests-lie',
+                '24-spec-first-and-independent-audit',
+                '25-property-based-and-fuzz-testing',
+                '26-mutation-testing-and-test-quality',
+                '27-testing-ai-and-llm-features-evals',
+                '28-security-verification-in-ci',
+                '29-load-testing-k6-and-profiles',
+                '30-chaos-and-fault-injection',
+                '31-testing-in-production-canary-shadow',
+                '33-bug-reproduction-and-regression-loop'
+              ]
+            }
+          ]
         }
       ]
     },
@@ -818,6 +871,42 @@ window.PMSE_LESSON_TITLES = {
   "ux-ui-design-mastery:29-accessibility-wcag-inclusive": "29. Доступность (Accessibility) по-настоящему: клавиатура, фокус, ARIA и скринридеры",
   "ux-ui-design-mastery:34-ai-ux-paradigm-shift": "34. Почему чат-бокс — слабый интерфейс: от Intent-UI к AI-native паттернам",
   "ux-ui-design-mastery:38-vibe-prototyping-code-tools": "38. Прототипирование в живом коде с AI: v0, Lovable, Cursor и Claude Code",
+  "verification-testing-mastery:01-verification-mindset-ai-era": "01. Физика качества в эпоху ИИ: почему 90% coverage на моках не спасает прод",
+  "verification-testing-mastery:02-risk-based-test-strategy": "02. Тест-стратегия и риск-анализ: какие 10 кейсов реально держат выручку",
+  "verification-testing-mastery:03-equivalence-boundaries-state-tables": "03. Тест-дизайн без воды: классы эквивалентности, границы и таблицы состояний",
+  "verification-testing-mastery:04-testing-trophy-vs-pyramid": "04. Пирамида против Трофея тестирования: реальные границы unit, integration и E2E",
+  "verification-testing-mastery:05-test-doubles-and-mock-hell": "05. Fake, Stub, Spy, Mock: почему чрезмерное мокирование убивает рефакторинг",
+  "verification-testing-mastery:06-testable-architecture-seams": "06. Тестируемая архитектура (Go и TS): функциональное ядро, порты и время",
+  "verification-testing-mastery:07-go-table-driven-and-subtests": "07. Идиоматичные тесты в Go: table-driven, t.Parallel, golden files и testing/synctest",
+  "verification-testing-mastery:08-concurrency-and-race-testing": "08. Гонки, дедлоки и утечки горутин: -race, goleak и стресс-тесты",
+  "verification-testing-mastery:09-real-database-testing-testcontainers": "09. Тестирование с реальным PostgreSQL: Testcontainers, изоляция и скорость",
+  "verification-testing-mastery:10-testing-isolation-and-idempotency": "10. Тестирование транзакций, гонок UPDATE, Write Skew и идемпотентности",
+  "verification-testing-mastery:11-kafka-queues-and-async-testing": "11. Функциональные тесты Kafka, Outbox и очередей с транспортного слоя",
+  "verification-testing-mastery:12-http-grpc-middleware-testing": "12. Тестирование HTTP/gRPC-транспорта: валидация, AuthN/AuthZ и коды ошибок",
+  "verification-testing-mastery:13-schema-contracts-openapi-protobuf": "13. Контракты как первый тест: oasdiff, buf breaking и валидация схем в CI",
+  "verification-testing-mastery:14-consumer-driven-contracts-pact": "14. Consumer-Driven Contracts (Pact) против общего стенда: когда окупаются",
+  "verification-testing-mastery:15-testing-external-dependencies-wiremock": "15. Внешние API и вебхуки: WireMock, симуляция 500/таймаутов и Circuit Breaker",
+  "verification-testing-mastery:16-backward-compatibility-and-migrations": "16. Тестирование обратной совместимости: N-1/N+1 релизы и миграции БД",
+  "verification-testing-mastery:17-frontend-testing-layers-vitest": "17. Слои фронтенд-тестов (Vitest + Testing Library): поведение вместо деталей",
+  "verification-testing-mastery:18-network-mocking-msw-and-states": "18. MSW и проверка всех состояний UI: Loading, Empty, Error, гонки и откат",
+  "verification-testing-mastery:19-playwright-architecture-and-locators": "19. Playwright изнутри: auto-waiting, устойчивые локаторы и чистый Page Object",
+  "verification-testing-mastery:20-fighting-flaky-e2e-tests": "20. Анатомия и лечение flaky E2E-тестов: данные, время, сеть и карантин",
+  "verification-testing-mastery:21-visual-regression-and-a11y-testing": "21. Визуальная регрессия, адаптив и автотесты доступности (axe-core)",
+  "verification-testing-mastery:22-minimal-e2e-smoke-suite": "22. E2E-контур за 3 минуты в CI: отбор критических путей вместо 500 тестов",
+  "verification-testing-mastery:34-fast-ci-pipeline-architecture": "34. Быстрый CI-конвейер: распараллеливание, кэши и бюджет 5–10 минут",
+  "verification-testing-mastery:36-quality-metrics-without-gaming": "36. Метрики качества без профанации: CFR, Escape Rate, Flake Rate против 90% coverage",
+  "verification-testing-mastery:37-definition-of-done-solo-owner": "37. Definition of Done для инженера «под ключ»: приёмка истории без QA",
+  "verification-testing-mastery:38-capstone-verification-blueprint": "38. Финальный практикум: проектируем контур верификации для 5 реальных фич",
+  "verification-testing-mastery:23-why-ai-tests-lie": "23. Почему тесты от ИИ часто врут: тавтологии, подгонка под баг и избыточные моки",
+  "verification-testing-mastery:24-spec-first-and-independent-audit": "24. Паттерн «Спека → Тест → Код» и независимый агент-верификатор",
+  "verification-testing-mastery:25-property-based-and-fuzz-testing": "25. Property-Based Testing (rapid) и Go Fuzzing: поиск багов, о которых вы не подумали",
+  "verification-testing-mastery:26-mutation-testing-and-test-quality": "26. Мутационное тестирование: как проверить сами тесты (gremlins / Stryker)",
+  "verification-testing-mastery:27-testing-ai-and-llm-features-evals": "27. Верификация AI и LLM-фич: золотые датасеты, Evals, RAG и guardrails",
+  "verification-testing-mastery:28-security-verification-in-ci": "28. Автопроверка безопасности в CI: IDOR, инъекции, секреты и зависимости",
+  "verification-testing-mastery:29-load-testing-k6-and-profiles": "29. Нагрузочное тестирование (k6 / Vegeta): открытая модель, p99 и точка слома",
+  "verification-testing-mastery:30-chaos-and-fault-injection": "30. Fault Injection и Chaos Engineering: задержки сети, падение БД и пулы",
+  "verification-testing-mastery:31-testing-in-production-canary-shadow": "31. Тестирование в продакшене: фича-флаги, Canary, Shadow Traffic и синтетика",
+  "verification-testing-mastery:33-bug-reproduction-and-regression-loop": "33. Протокол бага из прода: репродюсер, регрессионный тест и «почему пропустил CI»",
   "it-history-mastery:03-birth-of-operating-systems": "03. Зачем придумали ОС: от перфокарт к разделению времени и виртуальной памяти",
   "it-history-mastery:10-cryptography-tls-and-trust": "10. Криптография, SSL/TLS и PKI: как научились платить картой в открытом интернете",
   "system-design-mastery:10-dns": "10. DNS: резолвинг, кэширование, Anycast и GeoDNS",

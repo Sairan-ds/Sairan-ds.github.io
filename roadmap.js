@@ -167,7 +167,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-val">${readyCount} + ${partialOrExtend}</div>
-        <div class="stat-label">Узлов закрыто / частично (6 курсов)</div>
+        <div class="stat-label">Узлов закрыто / частично (${courses.length} курсов)</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">${soonCount} узлов · ${roadmap.plannedCourses.length} курсов</div>
