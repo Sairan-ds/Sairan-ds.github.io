@@ -93,5 +93,24 @@ window.HUB_COURSES = [
     localUrl: '../english-grammar-mastery/index.html',
     repoUrl: 'https://github.com/Sairan-ds/english-grammar-mastery',
     tags: ['A1 → C1', 'Word Order & Articles', '12 Tenses', 'Phrasal Verbs', 'C1 Syntax', 'Russian Traps']
+  },
+  {
+    id: 'databases-mastery',
+    code: 'DB',
+    category: 'Engineering',
+    title: 'Современные базы данных',
+    subtitle: 'Движки, архитектура и честные дуэли конкурентов · Core → Staff+ (2026)',
+    description:
+      '44 разбора от физики NVMe, RUM-гипотезы, B+Tree, LSM и MVCC до честных дуэлей конкурентов: PostgreSQL vs MySQL, CockroachDB vs YugabyteDB, Redis vs Valkey vs Dragonfly, Cassandra vs ScyllaDB, ClickHouse vs StarRocks vs DuckDB, Elasticsearch vs ParadeDB и pgvector vs Qdrant.',
+    modulesCount: 8,
+    lessonsCount: 44,
+    level: 'Core → Staff+',
+    accent: '#0369A1',
+    accentSoft: 'rgba(3, 105, 161, 0.11)',
+    storagePrefix: 'db_mastery',
+    webUrl: '/databases-mastery/',
+    localUrl: '../databases-mastery/index.html',
+    repoUrl: 'https://github.com/Sairan-ds/databases-mastery',
+    tags: ['PostgreSQL & MySQL', 'NewSQL', 'Redis & ScyllaDB', 'ClickHouse & DuckDB', 'Search & TSDB', 'Vector & CDC']
   }
 ];
